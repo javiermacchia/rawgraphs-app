@@ -4,10 +4,8 @@ import { Row, Col, Container } from 'react-bootstrap'
 import { BsFillEnvelopeFill, BsBarChartFill } from 'react-icons/bs'
 import { FaTwitter, FaGithub } from 'react-icons/fa'
 
-// #TODO add commit hash
-// const commitHash = process.env.REACT_APP_VERSION || 'dev'
-
 export default function Footer(props) {
+  const commitHash = process.env.REACT_APP_VERSION || 'dev'
   return (
     <Container fluid style={{ backgroundColor: 'var(--dark)' }}>
       <Container className={styles.footer}>
@@ -46,7 +44,7 @@ export default function Footer(props) {
             </p>
           </Col>
           <Col xs={6} sm={{ span: 5, order: 3 }} lg={{ span: 3, order: 1 }}>
-            <p className="Xsmall"></p>
+            <p className="Xsmall">Version: {commitHash}</p>
           </Col>
           {/* <Col xs={6} sm={{span:5, order:3}} lg={{span:3,order:1}}><p className="Xsmall">This <span title={commitHash}>version</span> is intended to be available only for the backers of the crowdfunding campaign.</p></Col> */}
           <Col
