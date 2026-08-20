@@ -1,29 +1,16 @@
 # Plan: Show application version in the app footer
 
-All edits target a single file: `src/components/Footer/Footer.js`.
+**File:** `src/components/Footer/Footer.js`
 
-1. **Remove the TODO comment and commented-out variable** (lines 7-8).
+1. **Remove the TODO comment** – Delete line 7 (`// #TODO add commit hash`).
 
-   Delete these two lines:
-   ```
-   // #TODO add commit hash
-   // const commitHash = process.env.REACT_APP_VERSION || 'dev'
-   ```
-
-2. **Add the version variable inside the component body** (after line 10, before the `return`).
-
-   Insert:
+2. **Uncomment the version variable** – Change line 8 from a comment (`// const commitHash = process.env.REACT_APP_VERSION || 'dev'`) to an active declaration inside the `Footer` component body (just after the opening of the function on line 10), so it is evaluated at render time:
    ```js
-   const version = process.env.REACT_APP_VERSION || 'dev'
+   const commitHash = process.env.REACT_APP_VERSION || 'dev'
    ```
 
-3. **Render the version in the empty column** (line 49).
-
-   Replace the empty `<p className="Xsmall"></p>` with:
+3. **Populate the empty column** – Replace the empty `<p className="Xsmall"></p>` on line 49 with:
    ```jsx
-   <p className="Xsmall">
-     <span title={version}>Version {version}</span>
-   </p>
+   <p className="Xsmall">Version: {commitHash}</p>
    ```
-
-No other files are touched. No new imports or dependencies are needed.
+   This renders the version inline in the existing column, reusing the same `Xsmall` CSS class already used by the adjacent column so the text is styled consistently.
